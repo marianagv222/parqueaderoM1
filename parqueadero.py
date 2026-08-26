@@ -36,6 +36,13 @@ while True:
             print("Tiempo:", minutos, "minutos")
             print("Total a pagar: $", valor)
 
+##opcion 3 "ver vehiculos"
+    elif opcion == "3":
+        if not vehiculos:
+            print("No hay vehículos.")
+        else:
+            for placa, datos in vehiculos.items():
+                print(placa, "-", datos["tipo"])
 ##opcion salir 
     elif opcion == "5":
         print("Hasta luego.")
