@@ -1,5 +1,6 @@
 from datetime import datetime
 
+historial = []
 vehiculos = {}
 tarifas = {"carro": 100, "moto": 60}
 
@@ -33,8 +34,15 @@ while True:
             datos = vehiculos.pop(placa)
             minutos = max(1, int((datetime.now() - datos["hora"]).total_seconds() / 60))
             valor = minutos * tarifas[datos["tipo"]]
+            historial.append({
+                "placa": placa,
+                "minutos": minutos,
+                "valor": valor
+            })
             print("Tiempo:", minutos, "minutos")
             print("Total a pagar: $", valor)
+
+
 
 ##opcion 3 "ver vehiculos"
     elif opcion == "3":
@@ -43,6 +51,13 @@ while True:
         else:
             for placa, datos in vehiculos.items():
                 print(placa, "-", datos["tipo"])
+
+    elif opcion == "4":
+        if not historial:
+            print("No hay historial.")
+        else:
+            for dato in historial:
+                print(dato["placa"], "-", dato["minutos"], "min - $", dato["valor"])
 ##opcion salir 
     elif opcion == "5":
         print("Hasta luego.")
