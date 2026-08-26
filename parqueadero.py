@@ -12,6 +12,7 @@ while True:
     print("5. Salir")
     opcion = input("Opcion: ")
 
+##opcion 1 "ingreso"
     if opcion == "1":
         placa = input("Placa: ").upper()
         tipo = input("Tipo (carro/moto): ").lower()
@@ -22,6 +23,20 @@ while True:
         else:
             vehiculos[placa] = {"tipo": tipo, "hora": datetime.now()}
             print("Ingreso registrado.")
+
+##opcion 2"salida"
+    elif opcion == "2":
+        placa = input("Placa: ").upper()
+        if placa not in vehiculos:
+            print("Vehículo no encontrado.")
+        else:
+            datos = vehiculos.pop(placa)
+            minutos = max(1, int((datetime.now() - datos["hora"]).total_seconds() / 60))
+            valor = minutos * tarifas[datos["tipo"]]
+            print("Tiempo:", minutos, "minutos")
+            print("Total a pagar: $", valor)
+
+##opcion salir 
     elif opcion == "5":
         print("Hasta luego.")
         break
